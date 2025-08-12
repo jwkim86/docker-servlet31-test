@@ -1,0 +1,14 @@
+version: '3.8'
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: my-tomcat
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./logs:/usr/local/tomcat/logs
+      - ./target/export:/usr/local/tomcat/webapps/ROOT/WEB-INF/classes/export
+    environment:
+      - JAVA_OPTS=-Xms512m -Xmx1024m
